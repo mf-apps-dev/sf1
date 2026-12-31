@@ -1,0 +1,229 @@
+.char-tab section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+/* ── Abschnitts-Kopfzeile: Klapp-Pfeil + Titel + Verschiebe-Pfeile ── */
+.ct-heading-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ct-collapse-btn {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 0.7rem;
+  cursor: pointer;
+  padding: 4px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.ct-heading-clk {
+  flex: 0 0 auto;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ct-heading-summary {
+  flex: 1 1 auto;
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  text-align: right;
+}
+
+.ct-heading-phone { display: none; }
+
+/* Nur auf Handys: Tablet/Desktop behalten die vollen Abschnittstitel. */
+@media (max-width: 600px) {
+  .ct-heading-full { display: none; }
+  .ct-heading-phone { display: inline; }
+}
+.ct-move-btns {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.ct-move-btn {
+  background: var(--surface3);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  border-radius: 6px;
+  width: 28px;
+  height: 28px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ct-move-btn:disabled { opacity: 0.3; cursor: default; }
+.ct-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.char-hint {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* ── Resources (TP/AP/RP) ── */
+.sf-resource-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.sf-resource-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: var(--surface3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+}
+.sf-resource-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+}
+.sf-resource-values {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+}
+.sf-resource-input {
+  width: 3em;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--text);
+  text-align: right;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 3px 4px;
+  -moz-appearance: textfield;
+}
+.sf-resource-input::-webkit-outer-spin-button,
+.sf-resource-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.sf-resource-max {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.sf-resource-fill {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  padding: 1px 8px;
+  cursor: pointer;
+}
+.sf-resource-fill:active { color: var(--accent); border-color: var(--accent); }
+.sf-resource-quick-row { display: flex; gap: 4px; }
+.sf-resource-quick {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  padding: 1px 6px;
+  cursor: pointer;
+}
+.sf-resource-quick:active { color: var(--accent); border-color: var(--accent); }
+
+.tp-temp-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.tp-temp-field input { width: 3.5em; }
+
+/* ── Combat stat boxes ── */
+.sf-stat-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.sf-stat-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--surface3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 2px;
+}
+.sf-stat-value { font-size: 1.05rem; font-weight: 700; color: var(--text); }
+.sf-stat-label { font-size: 0.62rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* ── Feature lists (racial traits / class features) ── */
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.feature-item {
+  border-left: 2px solid var(--border);
+  padding-left: 8px;
+}
+.feature-name { font-size: 0.82rem; font-weight: 700; color: var(--text); }
+.feature-level { font-size: 0.68rem; font-weight: 400; color: var(--text-muted); }
+.feature-desc { font-size: 0.75rem; color: var(--text-muted); margin: 2px 0 0; line-height: 1.4; }
+.feature-class-heading {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0;
+}
+
+/* ── Multiclassing (mehrere Klasse+Stufe-Einträge) ── */
+.class-entry-row { display: flex; flex-direction: column; gap: 4px; }
+.class-entry-fields { display: flex; align-items: end; gap: 8px; }
+.class-entry-fields .bio-field:first-child { flex: 1; min-width: 0; }
+.class-entry-level { width: 5em; flex-shrink: 0; }
+.class-entry-remove {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.class-entry-remove:hover { color: #c96e6e; border-color: #c96e6e; }
+.class-entry-add {
+  align-self: flex-start;
+  background: none;
+  border: 1px dashed var(--border);
+  color: var(--accent);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.class-entry-add:hover { border-color: var(--accent); }
