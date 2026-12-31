@@ -15,8 +15,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'icons/*.png'],
       manifest: {
-        name: 'SF1e Bogen',
-        short_name: 'SF1 Bogen',
+        name: 'SF1',
+        short_name: 'SF1',
         description: 'SF1e Bogen — deutsch/englisch',
         theme_color: '#1a1a2e',
         background_color: '#1a1a2e',
